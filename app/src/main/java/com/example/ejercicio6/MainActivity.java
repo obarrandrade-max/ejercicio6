@@ -15,6 +15,12 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+        TextView txtMensaje = findViewById(R.id.txtMensaje);
+        Button btnCambiar = findViewById(R.id.btnCambiar);
+
+        btnCambiar.setOnClickListener(v -> {
+            txtMensaje.setText("La nueva funcionalidad está aplicada");
+        });
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
